@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sản phẩm - Windy Store</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    <script src="js/auth.js"></script> 
+</head>
+<body>
+    <div id="navbar">
+        <span id="user-fullname"></span>
+        <button onclick="logout()">Đăng xuất</button>
+    </div>
+
+    <h2>DỰ ÁN WINDY STORE - DANH SÁCH SẢN PHẨM</h2>
+
+    <div id="loading" style="display: none; text-align: center; padding: 20px;">
+        <strong>Đang tải danh sách sản phẩm...</strong>
+    </div>
+
+    <div id="product-list" class="product-grid"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
