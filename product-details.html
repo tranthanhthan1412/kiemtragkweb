@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Details</title>
+    <title>Product Details - Windy Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- Loading -->
-<div id="loading" style="display:none;">Loading...</div>
+    <div id="navbar">
+        <div class="nav-content">
+            <a href="products.html" class="logo">WINDY STORE</a>
+            <div class="user-nav">
+                <img id="nav-avatar"
+                     src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff"
+                     alt="Avatar"
+                     onerror="this.style.display='none'">
+                <div id="nav-initials" class="nav-initials" style="display:none;"></div>
+                <span id="nav-fullname"></span>
+                <a href="profile.html" class="btn-detail" style="padding:6px 12px;">Hồ sơ</a>
+                <button onclick="logout()" class="btn-logout">Đăng xuất</button>
+            </div>
+        </div>
+    </div>
 
-<!-- Navbar -->
-<div>
-    <a href="products.html">Products</a>
-    <a href="profile.html">Profile</a>
-    <button onclick="logout()">Logout</button>
-</div>
+    <!-- Loading -->
+    <div id="loading" style="display:none; text-align: center; margin-top: 50px; font-weight: bold;">Đang tải thông tin sản phẩm...</div>
 
-<hr>
-
-<h2 id="name"></h2>
-<p id="price"></p>
-<p id="desc"></p>
+    <div class="detail-container">
+        <div class="detail-image">
+            <img id="image" src="https://via.placeholder.com/400" alt="Product Image">
+        </div>
+        <div class="detail-info">
+            <h2 id="name">Tên sản phẩm</h2>
+            <p class="price" id="price">Giá sản phẩm</p>
+            <p class="desc" id="desc">Mô tả sản phẩm</p>
+            <button class="btn-primary" style="margin-top: 20px;" onclick="alert('Đã thêm thành công!')">Thêm vào giỏ</button>
+        </div>
+    </div>
 
 <!-- JS -->
 <script src="js/api.js"></script>

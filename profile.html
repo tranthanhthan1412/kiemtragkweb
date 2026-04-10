@@ -1,18 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hồ sơ cá nhân - Windy Store</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/auth.js"></script> </head>
+    <script src="js/auth.js"></script>
+</head>
+
 <body>
+
+    <!-- Toast notification -->
+    <div id="profile-toast" class="profile-toast"></div>
 
     <div id="navbar">
         <div class="nav-content">
             <a href="products.html" class="logo">WINDY STORE</a>
             <div class="user-nav">
+                <img id="nav-avatar"
+                     src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff"
+                     alt="Avatar"
+                     onerror="this.style.display='none'">
+                <div id="nav-initials" class="nav-initials" style="display:none;"></div>
                 <span id="nav-fullname"></span>
+                <a href="products.html" class="btn-detail" style="padding:6px 12px;">Sản phẩm</a>
                 <button onclick="logout()" class="btn-logout">Đăng xuất</button>
             </div>
         </div>
@@ -21,14 +33,23 @@
     <div class="container">
         <div class="profile-card">
             <h2>HỒ SƠ NGƯỜI DÙNG</h2>
-            
-            <div id="loading" class="loading-spinner">Đang xử lý dữ liệu...</div>
+
+            <div id="loading" class="loading-spinner" style="display: none;">Đang xử lý dữ liệu...</div>
 
             <div class="profile-display">
-                <div class="avatar-box">
-                    <img id="avatar-display" src="https://via.placeholder.com/150" alt="Avatar">
+                <div class="avatar-upload-box">
+                    <img id="avatar-display"
+                         src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff"
+                         alt="Avatar"
+                         onerror="this.src='https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff'">
+                    <label class="avatar-upload-label" for="avatar-file" title="Đổi ảnh đại diện">
+                        📷
+                    </label>
+                    <input type="file" id="avatar-file" accept="image/*" onchange="previewAvatar(event)" style="display:none;">
+                    <input type="hidden" id="avatar-input">
                 </div>
                 <div class="info-box">
+                    <p id="profile-name-display" class="profile-name-display">---</p>
                     <p><strong>Email:</strong> <span id="email-display">---</span></p>
                     <p><strong>Trạng thái:</strong> <span class="badge">Đang hoạt động</span></p>
                 </div>
@@ -38,18 +59,23 @@
 
             <div class="update-section">
                 <h3>Cập nhật thông tin</h3>
-                
+
                 <div class="form-group">
-                    <label>Số điện thoại mới:</label>
+                    <label for="fullname-input">Họ và tên:</label>
+                    <input type="text" id="fullname-input" placeholder="Nhập họ tên...">
+                </div>
+
+                <div class="form-group">
+                    <label for="email-input">Email:</label>
+                    <input type="email" id="email-input" placeholder="Nhập email...">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone-input">Số điện thoại:</label>
                     <input type="text" id="phone-input" placeholder="Nhập số điện thoại...">
                 </div>
 
-                <div class="form-group">
-                    <label>Link ảnh đại diện (URL):</label>
-                    <input type="text" id="avatar-input" placeholder="Dán link ảnh tại đây...">
-                </div>
-
-                <button class="btn-save" onclick="updateProfile()">LƯU THAY ĐỔI</button>
+                <button id="btn-save" class="btn-save" onclick="updateProfile()">LƯU THAY ĐỔI</button>
             </div>
         </div>
     </div>
@@ -57,4 +83,5 @@
     <script src="js/api.js"></script>
     <script src="js/profile.js"></script>
 </body>
+
 </html>

@@ -8,11 +8,22 @@
 </head>
 <body>
     <div id="navbar">
-        <span id="user-fullname"></span>
-        <button onclick="logout()">Đăng xuất</button>
+        <div class="nav-content">
+            <a href="products.html" class="logo">WINDY STORE</a>
+            <div class="user-nav">
+                <img id="nav-avatar"
+                     src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff"
+                     alt="Avatar"
+                     onerror="this.style.display='none'">
+                <div id="nav-initials" class="nav-initials" style="display:none;"></div>
+                <span id="nav-fullname"></span>
+                <a href="profile.html" class="btn-detail" style="padding:6px 12px;">Hồ sơ</a>
+                <button onclick="logout()" class="btn-logout">Đăng xuất</button>
+            </div>
+        </div>
     </div>
 
-    <h2>DỰ ÁN WINDY STORE - DANH SÁCH SẢN PHẨM</h2>
+    <h2 style="text-align: center; margin-top: 30px; color: #2c3e50;">DANH SÁCH SẢN PHẨM</h2>
 
     <div id="loading" style="display: none; text-align: center; padding: 20px;">
         <strong>Đang tải danh sách sản phẩm...</strong>
